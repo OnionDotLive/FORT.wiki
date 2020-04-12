@@ -1,6 +1,9 @@
 # FORT
 ## Fingerprinted Onion Response Tag [FORT] is a new HTML based standard implemented by onion.live and several darknet services to fight phishing attacks.
 
+
+***
+
 ### Why FORT?
 As many of us know there are various implementations that exist to achieve the same reason.
 Most of them rely on using a signed mirror file that's either stored in a separate .txt file on the webserver or behind a captcha.
@@ -14,6 +17,8 @@ b. TOR is slow as a network. If several requests have to be made in order to rea
 FORT are HTML <script> non-executable tags that are designed to be present in the <head> section of the HTML itself. It provides a way of verifying the page without additional requests while allowing for standardization to take place so developers can build on top of it.
 
 
+***
+
 ### How does FORT work in theory?
 A script tag [/mirrsig] containing a detached clearsigned message which is a newline separated list of all valid hostnames or just the hostname that the user is visiting.
 
@@ -25,8 +30,14 @@ If the signed message is valid it would proceed to match the key with a previous
 
 If both fingerprints matched it would then move to the final step which is extracting the hostnames and making sure the current host the user is visiting exists in that list.
 
+
+***
+
 ### Supported Algorithms:
 Currently we only support SHA256 and SHA512. We may add support to other Algorithms in the future.
+
+
+***
 
 ### Implementing FORT:
 1. Create your key if you don't have one. Enter your email address and your organization name:
@@ -107,7 +118,53 @@ cbCBGP8I
 > `<script type="text/mirrsig">-----BEGIN PGP SIGNED MESSAGE----- ...</script>`
 
 ***
+
 8. Final output should look something like this:
 ![](https://github.com/OnionDotLive/FORT/blob/master/Screenshot_59.png?raw=true)
 
-A good example could be seen live [here](view-source:https://onion.live/)
+A good example could be seen live at [onion.live - View page source](https://onion.live/) 
+
+***
+
+### Anti-DDoS Landing Pages:
+If your site implements landing page addresses (we call those rotation gateways) with rotated backend mirrors and you worry about exposing your backend mirrors then you'd need two different signatures, one for all rotation gateways and the other contains only the backend mirror your user is visiting in the browser.
+
+Example: 
+
+Assuming you have the following gateway mirrors:
+
+gateway1.onion
+
+gateway2.onion
+
+gateway3.onion
+
+They would all share the same signature like this:
+
+-----BEGIN PGP SIGNED MESSAGE-----
+
+Hash: SHA512
+
+gateway1.onion
+
+gateway2.onion
+
+gateway3.onion
+
+-----BEGIN PGP SIGNATURE-----
+
+
+And assuming you have the following backend mirrors:
+
+backend1.onion
+
+backend2.onion
+
+backend3.onion
+
+Each one of them should have it's unique signature with only it's hostname present in the mirrsig tag.
+
+They can as well share the same signature that contains a list of all backend mirrors. Both approaches are valid and depends on your site architecture and how far you are willing to go to isolate mirrors addresses.
+
+***
+

@@ -105,9 +105,15 @@ cbCBGP8I
 
 7. Place the contents of mirrors.asc in the mirrsig tag and insert that anywhere in your HTML [Preferably the <head> section]:
 > `<script type="text/mirrsig">-----BEGIN PGP SIGNED MESSAGE-----
-Hash:SHA512
-onion.live
-onionlivewcbrawa.onion
+
+Hash: SHA512
+
+xxxxxxxxxxxxxxxx.onion
+
+yyyyyyyyyyyyyyyy.onion
+
+zzzzzzzzzzzzzzzz.onion
+
 -----BEGIN PGP SIGNATURE-----
 iQGzBAEBCgAdFiEEeHblV6ahopB1Gx32qNpRORtkFdQFAl6CeQoACgkQqNpRORtk
 FdRh/AwAsIJLeAuuCT/YF1jn8vK4LZEdjtG7PXsn7wa9Q4HvR1gFd8QvgfEd2QWM
@@ -119,6 +125,7 @@ jjq3f2pvSZQtLyX142oYTc5o2YsprhQHuG1TiCZjZ+tJJxkHxn5+NP2NmHVfFG8V
 YvX9xZNma/sd50eZS6tBA3bxQAH/QSkYapEz+zziymKiw5ZWSkxd96qtVf6cJTG2
 DHJGXye+H+atmX6qOAQl5V64HoRI6LfneCOprLnHL6q4MGTYxKLRJ9OqBBEk2WRc
 cbCBGP8I=Z5vk
+
 -----END PGP SIGNATURE-----</script>`
 
 ***

@@ -65,12 +65,19 @@ You can use other keyservers as well.
 > `gpg --clearsign mirrors`
 
 This should result in a mirrors.asc file with the contents similar to this:
-> `-----BEGIN PGP SIGNED MESSAGE-----
+
+-----BEGIN PGP SIGNED MESSAGE-----
+
 Hash: SHA512
 
+
+
 xxxxxxxxxxxxxxxx.onion
+
 yyyyyyyyyyyyyyyy.onion
+
 zzzzzzzzzzzzzzzz.onion
+
 -----BEGIN PGP SIGNATURE-----
 
 iQGzBAEBCgAdFiEEeHblV6ahopB1Gx32qNpRORtkFdQFAl6CeQoACgkQqNpRORtk
@@ -84,9 +91,19 @@ YvX9xZNma/sd50eZS6tBA3bxQAH/QSkYapEz+zziymKiw5ZWSkxd96qtVf6cJTG2
 DHJGXye+H+atmX6qOAQl5V64HoRI6LfneCOprLnHL6q4MGTYxKLRJ9OqBBEk2WRc
 cbCBGP8I
 =Z5vk
------END PGP SIGNATURE-----
-`
 
+-----END PGP SIGNATURE-----
+
+> Note: Remove any comments or unnecessary output in the signed message if found.
+
+***
+
+6. Place your long fingerprint ID in the rsakey tag and insert that anywhere in your HTML [Preferably the <head> section]:
+> `<script type="text/rsakey">YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY</script>`
+
+***
+
+7. Place the
 ***
 
 6. Place your long fingerprint ID in the rsakey tag and insert that anywhere in your HTML [Preferably the <head> section]:

@@ -13,3 +13,17 @@ FORT are HTML <script> non-executable tags that are designed to be present in th
 
 
 ### How does FORT work in theory?
+A script tag [/mirrsig] containing a detached clearsigned message which is a newline separated list of all valid hostnames or just the hostname that the user is visiting.
+
+Another script tag [/rsakey] containing a LONG fingerprint keyid of the public key used to sign the mirrors list.
+
+A script that performs the verification will extract the clearsigned message, extracting that key (hkey) and making sure the signed message is valid.
+
+If the signed message is valid it would proceed to match the key with a previously stored / cached fingerprint for the same site.
+
+If both fingerprints matched it would then move to the final step which is extracting the hostnames and making sure the current host the user is visiting exists in that list.
+
+### Supported Algorithms:
+Currently we only support SHA256 and SHA512. We may add support to other Algorithms in the future.
+
+### Implementing FORT:

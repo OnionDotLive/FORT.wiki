@@ -40,12 +40,12 @@ Currently we only support SHA256 and SHA512. We may add support to other Algorit
 ***
 
 ### Implementing FORT:
-1. Create your key if you don't have one. Enter your email address and your organization name:
+**1. Create your key if you don't have one. Enter your email address and your organization name:**
 > `gpg --gen-key`
 
 ***
 
-2. Identify your key LONG fingerprint ID:
+**2. Identify your key LONG fingerprint ID:**
 > ` gpg --keyid-format LONG --list-secret-keys your@email.address`
 
 Output should look like this:
@@ -59,20 +59,20 @@ The fingerprint ID is the second line, the string in place of YYYYYYYYYYYYYYYYYY
 
 ***
 
-3. Publish your key to keyservers. You can use torsocks to hide your real IP when publishing.
+**3. Publish your key to keyservers. You can use torsocks to hide your real IP when publishing.**
 `torsocks gpg --keyserver pgp.mit.edu --send-key YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY`
 
 You can use other keyservers as well.
 
 ***
 
-4. Create a file containing all valid hostnames to your service separated by newlines.
+**4. Create a file containing all valid hostnames to your service separated by newlines.**
 > Note: sites with anti-DDoS mirrors rotation landing pages shall only list the anti-DDoS gateways addresses on their landing pages. Beware that for your backend rotated mirrors you might only list the mirror the user is visiting. Thus you benefit from protecting your users without exposing your backend mirrors to scripts/bots.
 > `echo -en "xxxxxxxxxxxxxxxx.onion\nyyyyyyyyyyyyyyyy.onion\nzzzzzzzzzzzzzzzz.onion" > mirrors`
 
 ***
 
-5. Sign your mirrors file:
+**5. Sign your mirrors file:**
 > `gpg --clearsign mirrors`
 
 This should result in a mirrors.asc file with the contents similar to this:
@@ -109,17 +109,17 @@ cbCBGP8I
 
 ***
 
-6. Place your long fingerprint ID in the rsakey tag and insert that anywhere in your HTML [Preferably the <head> section]:
+**6. Place your long fingerprint ID in the rsakey tag and insert that anywhere in your HTML [Preferably the <head> section]:**
 > `<script type="text/rsakey">YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY</script>`
 
 ***
 
-7. Place the contents of mirrors.asc in the mirrsig tag and insert that anywhere in your HTML [Preferably the <head> section]:
+**7. Place the contents of mirrors.asc in the mirrsig tag and insert that anywhere in your HTML [Preferably the <head> section]:**
 > `<script type="text/mirrsig">-----BEGIN PGP SIGNED MESSAGE----- ...</script>`
 
 ***
 
-8. Final output should look something like this:
+**8. Final output should look something like this:**
 ![](https://github.com/OnionDotLive/FORT/blob/master/Screenshot_59.png?raw=true)
 
 A good example could be seen live at [onion.live - View page source](https://onion.live/) 
@@ -131,7 +131,7 @@ If your site implements landing page addresses (we call those rotation gateways)
 
 Example: 
 
-Assuming you have the following gateway mirrors:
+**Assuming you have the following gateway mirrors:**
 
 gateway1.onion
 
@@ -154,7 +154,7 @@ gateway3.onion
 -----BEGIN PGP SIGNATURE-----
 
 
-And assuming you have the following backend mirrors:
+**And assuming you have the following backend mirrors:**
 
 backend1.onion
 
@@ -168,3 +168,7 @@ They can as well share the same signature that contains a list of all backend mi
 
 ***
 
+### Contribution:
+Feel free to contribute to this standard. We're open to your suggestions and inquiries on <admin@onion.live>
+
+***

@@ -103,12 +103,22 @@ cbCBGP8I
 
 ***
 
-7. Place the
+7. Place the contents of mirrors.asc in the mirrsig tag and insert that anywhere in your HTML [Preferably the <head> section]:
+> `<script type="text/mirrsig">-----BEGIN PGP SIGNED MESSAGE-----
+Hash:SHA512
+onion.live
+onionlivewcbrawa.onion
+-----BEGIN PGP SIGNATURE-----
+iQGzBAEBCgAdFiEEeHblV6ahopB1Gx32qNpRORtkFdQFAl6CeQoACgkQqNpRORtk
+FdRh/AwAsIJLeAuuCT/YF1jn8vK4LZEdjtG7PXsn7wa9Q4HvR1gFd8QvgfEd2QWM
+qvHVhSEBCGFwVFD7yyEaxi5Hku/tlls15YKXI0QNGRXJvxqnZF41Mz/XoXF4onT3
+RoFZ4Bx9jtlSIFM/KnQGJdCKZvNN2gvdYdp/3uBEnGCvnD+T5OcUZ5ss2Zp9g9Rq
+llrI9VRTrfIO5Lgvg/W7WRNlN4yjkWNlOy9HoOacELKQEd/cLTdqm2tmzhrXO0h4
+ljdGcvzOzD8pnmglxCrYklinLDgypws4RincWc5U60GSsvT2gVIx/lKgDy2CffK7
+jjq3f2pvSZQtLyX142oYTc5o2YsprhQHuG1TiCZjZ+tJJxkHxn5+NP2NmHVfFG8V
+YvX9xZNma/sd50eZS6tBA3bxQAH/QSkYapEz+zziymKiw5ZWSkxd96qtVf6cJTG2
+DHJGXye+H+atmX6qOAQl5V64HoRI6LfneCOprLnHL6q4MGTYxKLRJ9OqBBEk2WRc
+cbCBGP8I=Z5vk
+-----END PGP SIGNATURE-----</script>`
+
 ***
-
-6. Place your long fingerprint ID in the rsakey tag and insert that anywhere in your HTML [Preferably the <head> section]:
-> `<script type="text/rsakey">YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY</script>`
-
-***
-
-7. Place the

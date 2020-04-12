@@ -5,8 +5,10 @@
 As many of us know there are various implementations that exist to achieve the same reason.
 Most of them rely on using a signed mirror file that's either stored in a separate .txt file on the webserver or behind a captcha.
 We have 2 problems with that:
+
 a. They are not standardized. Every site implements it's own captcha or use a different algorithm to sign the key. with no central key authority. This can be easily faked as we have analyzed several phishing mirrors with forged signatures.
 This results in poor user experience and make it even harder for programmers to automate the verification process.
+
 b. TOR is slow as a network. If several requests have to be made in order to reach the signature and the public key. Crypot verification would be more of a roadblock than a useful cryptographic analysis tool.
 
 FORT are HTML <script> non-executable tags that are designed to be present in the <head> section of the HTML itself. It provides a way of verifying the page without additional requests while allowing for standardization to take place so developers can build on top of it.
@@ -59,4 +61,36 @@ You can use other keyservers as well.
 
 ***
 
-5. 
+5. Sign your mirrors file:
+> `gpg --clearsign mirrors`
+
+This should result in a mirrors.asc file with the contents similar to this:
+> `-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA512
+
+xxxxxxxxxxxxxxxx.onion
+yyyyyyyyyyyyyyyy.onion
+zzzzzzzzzzzzzzzz.onion
+-----BEGIN PGP SIGNATURE-----
+
+iQGzBAEBCgAdFiEEeHblV6ahopB1Gx32qNpRORtkFdQFAl6CeQoACgkQqNpRORtk
+FdRh/AwAsIJLeAuuCT/YF1jn8vK4LZEdjtG7PXsn7wa9Q4HvR1gFd8QvgfEd2QWM
+qvHVhSEBCGFwVFD7yyEaxi5Hku/tlls15YKXI0QNGRXJvxqnZF41Mz/XoXF4onT3
+RoFZ4Bx9jtlSIFM/KnQGJdCKZvNN2gvdYdp/3uBEnGCvnD+T5OcUZ5ss2Zp9g9Rq
+llrI9VRTrfIO5Lgvg/W7WRNlN4yjkWNlOy9HoOacELKQEd/cLTdqm2tmzhrXO0h4
+ljdGcvzOzD8pnmglxCrYklinLDgypws4RincWc5U60GSsvT2gVIx/lKgDy2CffK7
+jjq3f2pvSZQtLyX142oYTc5o2YsprhQHuG1TiCZjZ+tJJxkHxn5+NP2NmHVfFG8V
+YvX9xZNma/sd50eZS6tBA3bxQAH/QSkYapEz+zziymKiw5ZWSkxd96qtVf6cJTG2
+DHJGXye+H+atmX6qOAQl5V64HoRI6LfneCOprLnHL6q4MGTYxKLRJ9OqBBEk2WRc
+cbCBGP8I
+=Z5vk
+-----END PGP SIGNATURE-----`
+
+***
+
+6. Place your long fingerprint ID in the rsakey tag and insert that anywhere in your HTML [Preferably the <head> section]:
+> `<script type="text/rsakey">YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY</script>`
+
+***
+
+7. Place the

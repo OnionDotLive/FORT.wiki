@@ -67,7 +67,8 @@ You can use other keyservers as well.
 ***
 
 **4. Create a file containing all valid hostnames to your service separated by newlines.**
-> Note: sites with anti-DDoS mirrors rotation landing pages shall only list the anti-DDoS gateways addresses on their landing pages. Beware that for your backend rotated mirrors you might only list the mirror the user is visiting. Thus you benefit from protecting your users without exposing your backend mirrors to scripts/bots.
+Note: sites with anti-DDoS mirrors rotation landing pages shall only list the anti-DDoS gateways addresses on their landing pages. Beware that for your backend rotated mirrors you might only list the mirror the user is visiting. Thus you benefit from protecting your users without exposing your backend mirrors to scripts/bots.
+
 > `echo -en "xxxxxxxxxxxxxxxx.onion\nyyyyyyyyyyyyyyyy.onion\nzzzzzzzzzzzzzzzz.onion" > mirrors`
 
 ***

@@ -28,13 +28,13 @@ Currently we only support SHA256 and SHA512. We may add support to other Algorit
 
 ### Implementing FORT:
 1. Create your key if you don't have one. Enter your email address and your organization name:
-`gpg --gen-key`
+> `gpg --gen-key`
 
 2. Identify your key LONG fingerprint ID:
-` gpg --keyid-format LONG --list-secret-keys your@email.address`
+> ` gpg --keyid-format LONG --list-secret-keys your@email.address`
 
 Out put should look like this:
-`sec   rsa3072/XXXXXXXXXXXXXXXX 20xx-xx-xx [SC] [expires: 20xx-xx-xx]
+> `sec   rsa3072/XXXXXXXXXXXXXXXX 20xx-xx-xx [SC] [expires: 20xx-xx-xx]
       YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY
 uid                 [ultimate] Organization Name <your@email.address>
 ssb   rsa3072/XXXXXXXXXXXXXXXX 2020-xx-xx [E] [expires: 20xx-xx-xx]`
@@ -48,6 +48,6 @@ You can use other keyservers as well.
 
 4. Create a file containing all valid hostnames to your service separated by newlines.
 Note: sites with anti-DDoS mirrors rotation landing pages shall only list the anti-DDoS gateways addresses on their landing pages. Beware that for your backend rotated mirrors you might only list the mirror the user is visiting. Thus you benefit from protecting your users without exposing your backend mirrors to scripts/bots.
-`echo -en "xxxxxxxxxxxxxxxx.onion\nyyyyyyyyyyyyyyyy.onion\nzzzzzzzzzzzzzzzz.onion" > mirrors`
+> `echo -en "xxxxxxxxxxxxxxxx.onion\nyyyyyyyyyyyyyyyy.onion\nzzzzzzzzzzzzzzzz.onion" > mirrors`
 
 5. 

@@ -66,8 +66,12 @@ The fingerprint ID is the second line, the string in place of YYYYYYYYYYYYYYYYYY
 
 You can use other keyservers as well.
 
-`torsocks gpg --keyserver hkp://ha.pool.sks-keyservers.net --send-key YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY
-torsocks gpg --keyserver keyserver.ubuntu.com --send-key YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY`
+
+`torsocks gpg --keyserver hkp://ha.pool.sks-keyservers.net --send-key YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY`
+
+
+`torsocks gpg --keyserver keyserver.ubuntu.com --send-key YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY`
+
 
 ***
 

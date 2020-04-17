@@ -61,12 +61,14 @@ The fingerprint ID is the second line, the string in place of YYYYYYYYYYYYYYYYYY
 ***
 
 **3. Publish your key to keyservers. You can use torsocks to hide your real IP when publishing.**
+
 `torsocks gpg --keyserver pgp.mit.edu --send-key YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY`
 
 You can use other keyservers as well.
-`torsocks gpg --keyserver hkp://ha.pool.sks-keyservers.net --send-key YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY`
 
-`torsocks gpg --keyserver keyserver.ubuntu.com --send-key YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY`
+`torsocks gpg --keyserver hkp://ha.pool.sks-keyservers.net --send-key YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY
+
+torsocks gpg --keyserver keyserver.ubuntu.com --send-key YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY`
 
 ***
 

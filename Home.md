@@ -5,29 +5,29 @@
 ***
 
 ### Why FORT?
-As many of us know there are various implementations that exist to achieve the same objective which is fighting phishing mirrors / hostnames.
+As many of us know various implementations exist to achieve the same objective which is fighting phishing mirrors/hostnames.
 
 Most of them rely on using a signed mirror file that's either stored in a separate .txt file on the webserver or behind a captcha.
 We have 2 problems with that:
 
-a. They are not standardized. Every site implements it's own captcha or use a different algorithm to sign the key. with no central key authority. This can be easily faked as we have analyzed several phishing mirrors with forged signatures.
-This results in poor user experience and make it even harder for programmers to automate the verification process.
+a. They are not standardized. Every site implements its own captcha or uses a different algorithm to sign the key. with no central key authority. This can be easily faked as we have analyzed several phishing mirrors with forged signatures.
+This results in poor user experience and makes it even harder for programmers to automate the verification process.
 
 b. TOR is slow as a network. If several requests have to be made in order to reach the signature and the public key. Crypto-verification would be more of a roadblock than a useful cryptographic analysis tool.
 
-FORT are HTML <script> non-executable tags that are designed to be present in the head section of the HTML itself. It provides a way of verifying the page without additional requests while allowing for standardization to take place so developers can build tools and systems on top of it.
+FORT is a non-executable HTML <script> tags that are designed to be present in the head section of the HTML itself. It provides a way of verifying the page without additional requests while allowing for standardization to take place so developers can build tools and systems on top of it.
 
 
 ***
 
 ### How does FORT work in theory?
-A script tag [/mirrsig] containing a detached clearsigned message which is a newline separated list of all valid hostnames or just the hostname that the user is visiting.
+A script tag [/mirrsig] containing a detached clear signed message which is a newline-separated list of all valid hostnames or just the hostname that the user is visiting.
 
 Another script tag [/rsakey] containing a LONG fingerprint keyid of the public key used to sign the mirrors list.
 
-A script that performs the verification will extract the clearsigned message, extracting that key (hkey) and making sure the signed message is valid.
+A script that performs the verification will extract the clear signed message, extracting that key (hkey) and making sure the signed message is valid.
 
-If the signed message is valid it would proceed to match the key with a previously stored / cached fingerprint for the same site.
+If the signed message is valid it would proceed to match the key with a previously stored/cached fingerprint for the same site.
 
 If both fingerprints matched it would then move to the final step which is extracting the hostnames and making sure the current host the user is visiting exists in that list.
 
@@ -35,7 +35,7 @@ If both fingerprints matched it would then move to the final step which is extra
 ***
 
 ### Supported Algorithms:
-Currently we only support SHA256 and SHA512. We may add support to other Algorithms in the future.
+Currently, we only support SHA256 and SHA512. We may add support to other Algorithms in the future.
 
 
 ***
@@ -76,7 +76,7 @@ You can use other keyservers as well.
 ***
 
 **4. Create a file containing all valid hostnames to your service separated by newlines.**
-Note: sites with anti-DDoS mirrors rotation landing pages shall only list the anti-DDoS gateways addresses on their landing pages. Beware that for your backend rotated mirrors you might only list the mirror the user is visiting. Thus you benefit from protecting your users without exposing your backend mirrors to scripts/bots.
+Note: sites with anti-DDoS mirrors rotation landing pages shall only list the addresses of the anti-DDoS gateway on their landing pages. Beware that for your backend rotated mirrors you might only list the mirror the user is visiting. Thus you benefit from protecting your users without exposing your backend mirrors to scripts/bots.
 
 > `echo -en "xxxxxxxxxxxxxxxx.onion\nyyyyyyyyyyyyyyyy.onion\nzzzzzzzzzzzzzzzz.onion" > mirrors`
 
@@ -172,9 +172,9 @@ backend2.onion
 
 backend3.onion
 
-Each one of them should have it's unique signature with only it's hostname present in the mirrsig tag.
+Each one of them should have its unique signature with only its hostname present in the mirrsig tag.
 
-They can as well share the same signature that contains a list of all backend mirrors. Both approaches are valid and depends on your site architecture and how far you are willing to go to isolate mirrors addresses.
+They can as well share the same signature that contains a list of all backend mirrors. Both approaches are valid and depend on your site architecture and how far you are willing to go to isolate mirrors addresses.
 
 ***
 
